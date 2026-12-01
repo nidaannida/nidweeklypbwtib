@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Nette\Utils\Random;
 use App\Models\Berita;
+use Database\Seeders\MahasiswaSeeder;
 
 class DatabaseSeeder extends Seeder
 {
@@ -18,10 +19,13 @@ class DatabaseSeeder extends Seeder
     /**
      * Seed the application's database.
      */
-    public function run(): void
-    {
-        Berita::factory(5)->create();
+   public function run(): void
+{
+    Berita::factory(5)->create();
 
+    $this->call([
+        MahasiswaSeeder::class,
+    ]);
         //DB::table('users')->insert([
             //'name' => 'Destya Chiara',
             //'email' => 'destyatedya@gmail.com',
