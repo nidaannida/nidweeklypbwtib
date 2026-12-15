@@ -1,47 +1,75 @@
-@extends('layouts.backend')
+@extends('layouts.main')
 
 @section('content')
-    <div class="container text-center mt-4">
-        <h3>Data Mahasiswa</h3>
+
+<div class="container mt-4">
+
+    <h3 class="mb-3">Data Mahasiswa</h3>
+
+    @if(session('success'))
+        <div class="alert alert-success">
+            {{ session('success') }}
+        </div>
+    @endif
+
+    <div class="mb-3">
+        <a href="/mahasiswa/tambah" class="btn btn-success">
+            + Tambah Mahasiswa
+        </a>
     </div>
 
+    <table class="table table-striped table-bordered">
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Nama</th>
+                <th>NIM</th>
+                <th>Prodi</th>
+                <th>Email</th>
+                <th>Nomor HP</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
 
-<div class>
-<table class="table table-striped mb-0">
-    <thead>
-        <tr>
-            <th>No</th>
-            <th>Nama</th>
-            <th>NIM</th>
-            <th>Prodi</th>
-            <th>Email</th>
-            <th>No.Hp</th>
-            <th>Foto</th>
-            <th>Aksi</th>
-        </tr>
-    </thead>
+        <tbody>
+            @forelse($datas as $data)
+            <tr>
+                <td>{{ $loop->iteration }}</td>
+                <td>{{ $data->nama }}</td>
+                <td>{{ $data->nim }}</td>
+                <td>{{ $data->prodi }}</td>
+                <td>{{ $data->email }}</td>
+                <td>{{ $data->no_hp }}</td>
+                <td>
+                    <a href="/mahasiswa/edit/{{ $data->id }}"
+                       class="btn btn-primary btn-sm">
+                        Edit
+                    </a>
 
-   
+                    <form action="/mahasiswa/{{ $data->id }}"
+                          method="POST"
+                          style="display:inline;"
+                          onsubmit="return confirm('Yakin ingin menghapus data ini?')">
+                        @csrf
+                        @method('DELETE')
 
-<tbody>
-    @foreach($datas as $data)
-    <tr>
-        <th>{{ $loop->iteration }}</th>
-        <td>{{ $data['nama'] }}</td>
-        <td>{{ $data['nim'] }}</td>
-        <td>{{ $data['prodi'] }}</td>
-        <td>{{ $data['email'] }}</td>
-        <td>{{ $data['nohp'] }}</td>
-        <td>{{ $data['foto'] }}</td>
-        <td>
-            <a href="#" class="btn btn-primary btn-sm">Edit</a>
-            <a href="#" class="btn btn-danger btn-sm">Hapus</a>
-        </td>
-    </tr>
-    @endforeach
-</tbody>
+                        <button type="submit"
+                                class="btn btn-danger btn-sm">
+                            Hapus
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            @empty
+            <tr>
+                <td colspan="7" class="text-center">
+                    Belum ada data mahasiswa.
+                </td>
+            </tr>
+            @endforelse
+        </tbody>
+    </table>
 
+</div>
 
-</table>
-    </div>
 @endsection

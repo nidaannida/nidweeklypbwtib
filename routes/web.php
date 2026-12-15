@@ -31,3 +31,14 @@ Route::get('/berita',[BeritaController::class,'tampilBerita']);
 Route::get('/berita/{slug}', [BeritaController::class, 'getBerita']);
 
 Route::get('/mahasiswa', [MahasiswaController::class, 'index']);
+
+// Tambah mahasiswa
+Route::get('/mahasiswa/tambah', [MahasiswaController::class, 'create']);
+Route::post('/mahasiswa', [MahasiswaController::class, 'store']);
+
+// Edit mahasiswa
+Route::get('/mahasiswa/edit/{id}', [MahasiswaController::class, 'edit']);
+Route::put('/mahasiswa/{id}', [MahasiswaController::class, 'update']);
+
+// Hapus mahasiswa
+Route::delete('/mahasiswa/{id}', [MahasiswaController::class, 'destroy']);
